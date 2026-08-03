@@ -13,8 +13,8 @@ infinite-dimensional operator concentration are deferred.
 
 1. `scalar.two_sided_subgaussian_tail` - absolute tail from Mathlib's one-sided
    `HasSubgaussianMGF` bound. Complete.
-2. `scalar.bounded_hoeffding` - identify a concrete user-facing gap after
-   auditing Mathlib's existing bounded-variable and sum theorems. Next audit.
+2. `scalar.bounded_hoeffding` - centered finite sums of independent bounded
+   variables. Complete.
 3. `scalar.weighted_hoeffding` - deterministic weighted sums.
 4. `scalar.empirical_mean_hoeffding` - averages of independent variables.
 5. `scalar.finite_family_max` - finite maximum via a union bound.

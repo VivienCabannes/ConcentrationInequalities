@@ -1,3 +1,4 @@
+import Concentration.Scalar.BoundedHoeffding
 import Concentration.Scalar.TwoSidedSubgaussian
 
 /-!
