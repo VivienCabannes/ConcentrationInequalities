@@ -1,0 +1,9 @@
+import Concentration.Scalar.TwoSidedSubgaussian
+
+/-!
+# Concentration inequalities
+
+This is the root module for the concentration-inequalities formalization.
+Target modules are added only when their statements and proofs are ready to
+compile without proof placeholders or new axioms.
+-/
