@@ -1,0 +1,32 @@
+import Concentration
+
+#print axioms ProbabilityTheory.mgf
+#print axioms ProbabilityTheory.cgf
+#print axioms ProbabilityTheory.IndepFun.mgf_add
+#print axioms ProbabilityTheory.IndepFun.mgf_add'
+#print axioms ProbabilityTheory.IndepFun.cgf_add
+#print axioms ProbabilityTheory.iIndepFun.mgf_sum
+#print axioms ProbabilityTheory.iIndepFun.mgf_sum₀
+#print axioms ProbabilityTheory.iIndepFun.cgf_sum
+#print axioms ProbabilityTheory.iIndepFun.cgf_sum₀
+#print axioms ProbabilityTheory.measure_ge_le_exp_mul_mgf
+#print axioms ProbabilityTheory.measure_le_le_exp_mul_mgf
+#print axioms ProbabilityTheory.measure_ge_le_exp_cgf
+#print axioms ProbabilityTheory.measure_le_le_exp_cgf
+#print axioms ProbabilityTheory.Kernel.HasSubgaussianMGF.measure_ge_le
+#print axioms ProbabilityTheory.Kernel.HasSubgaussianMGF.neg
+#print axioms MeasureTheory.measureReal_union_le
+#print axioms ProbabilityTheory.Kernel.HasSubgaussianMGF.measure_abs_ge_le
+#print axioms ProbabilityTheory.HasSubgaussianMGF.measure_ge_le
+#print axioms ProbabilityTheory.HasSubgaussianMGF.neg
+#print axioms ProbabilityTheory.HasSubgaussianMGF_iff_kernel
+#print axioms ProbabilityTheory.HasSubgaussianMGF.measure_abs_ge_le
+#print axioms ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc
+#print axioms ProbabilityTheory.HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun
+#print axioms ProbabilityTheory.iIndepFun.comp
+#print axioms ProbabilityTheory.measure_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc
+#print axioms ProbabilityTheory.HasSubgaussianMGF.const_mul
+#print axioms MeasureTheory.integral_const_mul
+#print axioms ProbabilityTheory.HasSubgaussianMGF.measure_sum_range_ge_le_of_iIndepFun
+#print axioms MeasureTheory.measureReal_biUnion_finset_le
+#print axioms Finset.le_sup'_iff
