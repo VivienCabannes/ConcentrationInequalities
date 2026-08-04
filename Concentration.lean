@@ -1,5 +1,7 @@
 import Concentration.Scalar.BoundedHoeffding
+import Concentration.Scalar.FiniteFamilyMaximum
 import Concentration.Scalar.TwoSidedSubgaussian
+import Concentration.Scalar.WeightedHoeffding
 
 /-!
 # Concentration inequalities

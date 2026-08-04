@@ -27,6 +27,8 @@ import Concentration
 #print axioms ProbabilityTheory.measure_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc
 #print axioms ProbabilityTheory.HasSubgaussianMGF.const_mul
 #print axioms MeasureTheory.integral_const_mul
+#print axioms ProbabilityTheory.measure_weighted_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc
 #print axioms ProbabilityTheory.HasSubgaussianMGF.measure_sum_range_ge_le_of_iIndepFun
 #print axioms MeasureTheory.measureReal_biUnion_finset_le
 #print axioms Finset.le_sup'_iff
+#print axioms ProbabilityTheory.HasSubgaussianMGF.measure_finset_sup_abs_ge_le
