@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Inject cached kernel evidence into Autoform proof-integrity jury prompts."""
+"""Isolate Autoform judges, inject kernel evidence, and retain their verdicts."""
 
 from __future__ import annotations
 
 import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
 import sys
+import time
 
 
 args = sys.argv[1:]
@@ -40,4 +44,26 @@ if is_judge and "Autoform proof_integrity judge" in args[-1]:
         "Inspect declaration bodies and dependencies with read-only text tools."
     )
 
-os.execv("/usr/local/bin/codex", ["codex", *args])
+completed = subprocess.run(["/usr/local/bin/codex", *args], check=False)
+
+if is_judge:
+    try:
+        result_index = args.index("--output-last-message") + 1
+        result_path = Path(args[result_index])
+        axis_match = re.search(r"Autoform ([a-z_]+) judge", args[-1])
+        node_match = re.search(
+            r"## (?:Original Statement|Statement Context).*?\n\*\*(.+?)\*\* \(",
+            args[-1],
+            re.DOTALL,
+        )
+        if result_path.is_file() and axis_match and node_match:
+            slug = re.sub(r"[^A-Za-z0-9]+", "-", node_match.group(1)).strip("-").lower()
+            result_dir = Path(__file__).with_name("judge-results")
+            result_dir.mkdir(exist_ok=True)
+            stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+            destination = result_dir / f"{stamp}-{slug[:80]}-{axis_match.group(1)}.json"
+            shutil.copyfile(result_path, destination)
+    except (OSError, ValueError):
+        pass
+
+raise SystemExit(completed.returncode)
