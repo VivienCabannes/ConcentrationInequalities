@@ -7,8 +7,7 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- Hoeffding's inequality for the empirical mean of independent bounded random variables. -/
-lemma measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc
+private lemma measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_varying
     {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun X μ)
     {a b : ι → ℝ} {s : Finset ι} (hs : s.Nonempty)
     (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
@@ -50,7 +49,7 @@ lemma measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_const
       exp (-2 * (s.card : ℝ) * ε ^ 2 / (b - a) ^ 2) := by
   have hcard : (s.card : ℝ) ≠ 0 := by
     exact_mod_cast Finset.card_ne_zero.mpr hs
-  have h := measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc
+  have h := measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_varying
     (a := fun _ ↦ a) (b := fun _ ↦ b) h_indep hs hX hX_mem hε
   have h_sum : (∑ _i ∈ s, (b - a) ^ 2) = (s.card : ℝ) * (b - a) ^ 2 := by
     simp
@@ -61,5 +60,26 @@ lemma measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_const
     · simp [hwidth]
     · field_simp [hcard, hwidth]
   simpa only [h_sum, h_exponent] using h
+
+/-- Hoeffding's inequality for the empirical mean of independent bounded random variables,
+including its common-interval specialization. -/
+lemma measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc
+    {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun X μ)
+    {a b : ι → ℝ} {s : Finset ι} (hs : s.Nonempty)
+    (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
+    (hX_mem : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (a i) (b i))
+    {ε : ℝ} (hε : 0 ≤ ε) :
+    (μ.real {ω | ε ≤ (1 / (s.card : ℝ)) * ∑ i ∈ s, (X i ω - μ[X i])} ≤
+      exp (-2 * (s.card : ℝ) ^ 2 * ε ^ 2 / ∑ i ∈ s, (b i - a i) ^ 2)) ∧
+      ∀ a₀ b₀ : ℝ,
+        (∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc a₀ b₀) →
+          μ.real {ω | ε ≤ (1 / (s.card : ℝ)) * ∑ i ∈ s, (X i ω - μ[X i])} ≤
+            exp (-2 * (s.card : ℝ) * ε ^ 2 / (b₀ - a₀) ^ 2) := by
+  constructor
+  · exact measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_varying
+      h_indep hs hX hX_mem hε
+  · intro a₀ b₀ hX_mem_const
+    exact measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_const
+      h_indep hs hX hX_mem_const hε
 
 end ProbabilityTheory
