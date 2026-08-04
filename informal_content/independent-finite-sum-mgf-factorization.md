@@ -1,0 +1,16 @@
+# Independent finite-sum MGF factorization
+
+Let `mu` be a measure on a measurable space `Omega`, let `I` be an index type,
+and let `(X_i)_(i in I)` be a family of measurable functions from `Omega` to
+`R`. If the family is independent with respect to `mu`, then for every finite
+set `s` of indices and every `t in R`,
+
+\[
+  \operatorname{mgf}_{\sum_{i\in s} X_i,\mu}(t)
+    = \prod_{i\in s} \operatorname{mgf}_{X_i,\mu}(t).
+\]
+
+This is `ProbabilityTheory.iIndepFun.mgf_sum` in
+`Mathlib/Probability/Moments/Basic.lean`. The variant
+`ProbabilityTheory.iIndepFun.mgf_sum₀` gives the same identity when every
+`X_i` is only almost everywhere measurable with respect to `mu`.

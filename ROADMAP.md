@@ -1,34 +1,205 @@
 # Concentration Formalization Roadmap
 
-## Scope
+## Goal and Coverage Contract
 
-Develop upstream-sized Mathlib results for scalar, finite-dimensional vector,
-and finite-dimensional Hermitian-matrix concentration. Reuse the existing MGF,
-CGF, Chernoff, sub-Gaussian, Hoeffding, and Azuma-Hoeffding infrastructure.
+Develop upstream-sized Mathlib results for the canonical families of
+nonasymptotic concentration inequalities. "Almost all" means representative
+coverage of the families listed in `COVERAGE.md`, together with their standard
+one-sided, two-sided, weighted-sum, and empirical-mean forms when those are
+mathematically distinct. It does not mean every named refinement, choice of
+constants, or distribution-specific corollary in the literature.
 
-The initial matrix route uses finite epsilon nets. Sharp trace-MGF results and
-infinite-dimensional operator concentration are deferred.
+The repository reuses Mathlib declarations when they already state the needed
+result. Such declarations are indexed as dependencies, not copied under new
+names. New Lean modules are reserved for missing mathematical statements or
+small assemblies that are plausible upstream contributions.
 
-## Target Order
+## Current Completed Targets
 
-1. `scalar.two_sided_subgaussian_tail` - absolute tail from Mathlib's one-sided
-   `HasSubgaussianMGF` bound. Complete.
-2. `scalar.bounded_hoeffding` - centered finite sums of independent bounded
-   variables. Complete.
-3. `scalar.weighted_hoeffding` - deterministic weighted sums.
-4. `scalar.empirical_mean_hoeffding` - averages of independent variables.
-5. `scalar.finite_family_max` - finite maximum via a union bound.
-6. `vector.norm_tail_via_net` - norm recovery from weak sub-Gaussian bounds.
-7. `matrix.hermitian_quadratic_form_net` - extremal eigenvalue via a net.
-8. `matrix.hoeffding_via_net` - dimension-dependent matrix Hoeffding.
+The initial scalar branch is complete:
+
+1. `scalar.cantelli` - Cantelli's one-sided variance inequality for every
+   strictly positive threshold.
+2. `scalar.two_sided_subgaussian_tail` - kernel and scalar absolute-tail bounds
+   from Mathlib's one-sided `HasSubgaussianMGF` bound.
+3. `scalar.bounded_hoeffding` - upper tail for centered finite sums of
+   independent bounded variables.
+4. `scalar.bounded_hoeffding_lower_tail` - matching bounded-sum lower tail.
+5. `scalar.bounded_hoeffding_two_sided` - bounded-sum absolute deviation.
+6. `scalar.weighted_hoeffding` - upper tail for arbitrary signed deterministic
+   weights.
+7. `scalar.weighted_hoeffding_lower_tail` - matching weighted lower tail.
+8. `scalar.weighted_hoeffding_two_sided` - weighted absolute deviation.
+9. `scalar.empirical_mean_hoeffding` - varying-width and common-interval upper
+   tails for empirical means.
+10. `scalar.empirical_mean_hoeffding_lower_tail` - varying-width lower tail.
+11. `scalar.empirical_mean_hoeffding_lower_tail_common_interval` - common-range
+    lower-tail specialization.
+12. `scalar.empirical_mean_hoeffding_two_sided` - varying-width absolute
+    deviation.
+13. `scalar.empirical_mean_hoeffding_two_sided_common_interval` - common-range
+    absolute-deviation specialization.
+14. `scalar.finite_family_max` - finite maxima through a union bound.
+
+Each target has a compiling Lean implementation without proof placeholders or
+new axioms. The next planning pass must expand the provisional family nodes in
+`graph.json` into theorem-sized nodes before proof dispatch.
+
+## Reused Mathlib Foundation
+
+The following are prerequisites to audit and index, not default reimplementation
+targets:
+
+- Markov and Chebyshev inequalities, finite and countable union bounds, and
+  Borel-Cantelli lemmas.
+- MGF and CGF definitions, exponential Markov-Chernoff bounds, and independent
+  finite-sum factorization.
+- The existing sub-Gaussian and conditional sub-Gaussian APIs, including the
+  current one-sided Chernoff and Azuma-Hoeffding machinery.
+- Conditional expectation, filtrations, martingales, stopping times, optional
+  stopping, and generic maximal inequalities.
+- Layer-cake formulas, real-power integrals, Gamma identities, finite covers,
+  covering numbers, finite-dimensional compactness, and spectral geometry.
+
+If an audit finds only a near match, the target packet must record the exact API
+gap before a wrapper or strengthening is added.
+
+## Dependency-Ordered Waves
+
+Work within a wave may proceed in parallel. A later wave may start as soon as
+its actual theorem-level dependencies, rather than every item in an earlier
+wave, are complete.
+
+### Wave 0: Scalar Baseline and Catalog Adapters
+
+- Index the Mathlib forms of Markov, Chebyshev, union, Chernoff, and the existing
+  conditional sub-Gaussian inequalities.
+- Cantelli's one-sided variance inequality is complete as `scalar.cantelli`.
+- Index the completed lower-tail and two-sided bounded, weighted, and
+  empirical-mean Hoeffding corollaries.
+- Add an optimized Chernoff/Cramer-transform interface over a supplied CGF
+  bound, without undertaking asymptotic large-deviation theory.
+- Add Bernoulli/binomial multiplicative and KL-form Chernoff bounds and their
+  additive corollaries.
+
+### Wave 1: Light-Tailed Scalar Calculus
+
+Two branches should be developed independently where possible:
+
+- Sub-Gaussian tails, moment growth, variance bounds, exponential-square
+  integrability, and converse centered-MGF implications.
+- Sub-gamma and sub-exponential definitions, scaling, centering, addition,
+  independent sums, and tail conversion.
+
+From the second branch, prove bounded-variable Bennett and Bernstein bounds,
+weighted and empirical-mean Bernstein bounds, and empirical Bernstein bounds.
+Bounded Bernstein must depend directly on MGF/Chernoff lemmas; it must not wait
+for the full sub-Gaussian characterization package. Product and square lemmas
+for sub-Gaussian variables may be developed afterward for covariance and
+quadratic-form applications.
+
+### Wave 2: Martingales, Product Spaces, and Metric Nets
+
+Develop these branches in parallel:
+
+- Conditional Hoeffding MGF control, bounded-increment Azuma-Hoeffding,
+  two-sided and maximal forms, coordinate-reveal Doob martingales, and
+  McDiarmid's bounded-difference inequality.
+- Conditional Bernstein control, predictable quadratic variation,
+  exponential supermartingales, and Freedman's inequality.
+- Independent resampling and Efron-Stein variance control, followed by the
+  entropy method, bounded-variance inequalities, and Bousquet-type product-space
+  concentration.
+- Finite nets as `Finset`s, explicit Euclidean sphere-net cardinalities, linear
+  norm recovery, and Hermitian quadratic-form norm recovery.
+
+The finite-net branch depends only on finite-dimensional geometry and can start
+without the scalar Bernstein or martingale branches.
+
+### Wave 3: Gaussian, Quadratic, and Finite-Population Bounds
+
+- Gaussian concentration for Lipschitz functions and finite-dimensional
+  Gaussian isoperimetric consequences.
+- Chi-square/Laurent-Massart bounds and the Hanson-Wright inequality for
+  sub-Gaussian quadratic forms.
+- Hoeffding and Serfling bounds for sampling without replacement, plus standard
+  hypergeometric tail corollaries.
+- Representative sub-Weibull and truncation/Nagaev inequalities for heavy-tailed
+  independent sums.
+
+This wave may introduce narrowly scoped analytic or product-measure lemmas, but
+not a general-purpose isoperimetric or functional-inequality library unless a
+target genuinely requires it.
+
+### Wave 4: Vectors, Empirical Processes, and Covariance
+
+- Weakly sub-Gaussian finite-dimensional vectors and norm tails via finite nets.
+- Expected vector norms by tail integration, followed by empirical-mean norm
+  bounds. Tail integration is not a dependency of the norm-tail theorem itself.
+- Symmetrization, Rademacher averages, contraction, the finite-class/Massart
+  lemma, and uniform bounded empirical-process concentration.
+- Dvoretzky-Kiefer-Wolfowitz/Massart and representative VC uniform-deviation
+  bounds.
+- Empirical covariance: first the bounded-vector theorem from scalar Bernstein
+  and nets, then the sub-Gaussian theorem after square/product exponential
+  integrability is available.
+
+### Wave 5: Finite-Dimensional Matrix Concentration
+
+- Fixed-direction and finite-net Hermitian matrix Hoeffding and Bernstein
+  inequalities, including spectral-norm and justified extremal-eigenvalue forms.
+- Trace-MGF infrastructure needed for sharp matrix Chernoff, Hoeffding,
+  Bennett/Bernstein, Azuma, and Freedman inequalities.
+- Rectangular variants through self-adjoint dilation and intrinsic-dimension or
+  effective-rank refinements after the base Hermitian theorems.
+
+The finite-net results are useful intermediate theorems, but they do not count
+as coverage of the sharp trace-MGF matrix family.
+
+### Wave 6: Sequential, Dependent, and Process-Level Representatives
+
+- Ville's inequality, mixture/supermartingale bounds, confidence sequences, and
+  representative self-normalized martingale inequalities.
+- Canonical bounds for dependency graphs, m-dependent sequences, and one
+  quantitatively specified mixing condition.
+- Representative concentration for U-statistics and bounded combinatorial
+  functionals.
+- Finite-dimensional Gaussian-process comparison and concentration results,
+  followed by Dudley entropy bounds when the required separability and
+  measurability infrastructure is available.
+
+These are representative endpoints, not a promise to formalize every
+dependence coefficient, mixture boundary, or stochastic-process variant.
+
+## Practical Scope and Exclusions
+
+The canonical catalog is maintained in `COVERAGE.md` against a fixed reference
+set. Adding a newly published or highly specialized inequality does not make an
+otherwise complete catalog incomplete.
+
+The following remain outside the practical scope unless separately proposed:
+
+- Infinite-dimensional noncommutative probability and operator-algebra
+  concentration.
+- A complete theory of large deviations, transportation inequalities,
+  log-Sobolev inequalities, or geometric isoperimetry.
+- Continuous-time semimartingale concentration in full generality.
+- Every optimal constant, equality characterization, historical variant, and
+  distribution-specific special case.
+- Application libraries for random graphs, compressed sensing, learning
+  algorithms, or randomized numerical linear algebra beyond reusable
+  concentration theorems.
 
 ## Working Rule
 
 - Audit the pinned Mathlib source before specifying a target.
-- Record its exact theorem, dependencies, existing API, proof outline, and
-  acceptance criteria in a target Markdown file.
+- Record the exact theorem, dependencies, existing API, proof outline,
+  reference, and acceptance criteria in a target Markdown file.
+- Split family headings into theorem-sized DAG nodes with only real
+  dependencies; avoid family-level edges that serialize independent work.
 - Create a Lean module only when implementation starts; never commit a
   placeholder theorem.
+- Prefer a reusable abstract inequality followed by small standard corollaries.
 - Require `lake build`, `#lint`, a standard-axiom report, and mathematical/API
   review before marking a target complete.
 

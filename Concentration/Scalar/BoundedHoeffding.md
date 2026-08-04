@@ -33,6 +33,12 @@ Verified at Mathlib `v4.32.2` (`905b95818eb32af7874a58b427f50c1711a5e96c`):
 Mathlib has no theorem composing these results into a bounded-variable
 finite-sum tail bound.
 
+The module also exposes the matching lower-tail theorem
+`measure_sum_sub_integral_le_neg_le_of_iIndepFun_of_mem_Icc` with the same
+right-hand side and the two-sided theorem
+`measure_abs_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc` with the expected
+factor `2`.
+
 ## Proof
 
 Center every `X i`, transport independence through the measurable translations,
@@ -40,6 +46,9 @@ apply Hoeffding's MGF lemma to each bounded variable, invoke the existing
 sub-Gaussian finite-sum tail inequality, and normalize its `NNReal` parameter to
 the textbook constant. The normalization also covers a zero total squared range
 under Lean's division convention.
+
+The lower tail follows by negating the sub-Gaussian sum. Applying the scalar
+absolute-tail theorem to the same sum gives the two-sided form.
 
 ## References
 

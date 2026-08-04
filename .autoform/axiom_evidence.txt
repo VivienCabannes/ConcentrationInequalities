@@ -11,6 +11,9 @@
 'ProbabilityTheory.measure_le_le_exp_mul_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProbabilityTheory.measure_ge_le_exp_cgf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProbabilityTheory.measure_le_le_exp_cgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbabilityTheory.measure_sub_integral_ge_le_variance_div_add_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ProbabilityTheory.Kernel.HasSubgaussianMGF.measure_ge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProbabilityTheory.Kernel.HasSubgaussianMGF.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeasureTheory.measureReal_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,15 +32,39 @@
 'ProbabilityTheory.measure_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'ProbabilityTheory.measure_sum_sub_integral_le_neg_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProbabilityTheory.measure_abs_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ProbabilityTheory.HasSubgaussianMGF.const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeasureTheory.integral_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProbabilityTheory.measure_weighted_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProbabilityTheory.measure_weighted_sum_sub_integral_le_neg_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProbabilityTheory.measure_abs_weighted_sum_sub_integral_ge_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'ProbabilityTheory.measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'ProbabilityTheory.measure_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProbabilityTheory.measure_empirical_mean_sub_integral_le_neg_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProbabilityTheory.measure_empirical_mean_sub_integral_le_neg_le_of_iIndepFun_of_mem_Icc_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProbabilityTheory.measure_abs_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ProbabilityTheory.measure_abs_empirical_mean_sub_integral_ge_le_of_iIndepFun_of_mem_Icc_const' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'ProbabilityTheory.HasSubgaussianMGF.measure_sum_range_ge_le_of_iIndepFun' depends on axioms: [propext,

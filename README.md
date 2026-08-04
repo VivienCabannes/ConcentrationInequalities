@@ -19,9 +19,9 @@ The initial project pin is Mathlib/Lean `v4.32.2`. Re-audit the APIs named in a
 target specification against the resolved `lake-manifest.json` before writing
 its Lean statement.
 
-See [ROADMAP.md](ROADMAP.md) for the dependency order and
-[Concentration/Scalar/TwoSidedSubgaussian.md](Concentration/Scalar/TwoSidedSubgaussian.md)
-for the first target.
+See [COVERAGE.md](COVERAGE.md) for the canonical family checklist and
+[ROADMAP.md](ROADMAP.md) for the dependency order. Completed target packets
+live beside their Lean modules under `Concentration/`.
 
 ## License
 
