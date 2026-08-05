@@ -11,7 +11,7 @@ roadmap, coverage contract, source map, and theorem dependency DAG.
 - [Roadmap](roadmap/README.md)
 - [Coverage contract](coverage/README.md)
 - [Repository source map](sources/repository.md)
-- [Dependency graph](dependencies.md) (generated)
+- [Dependency maps](dependencies.md) (generated)
 
 ## Current slice
 

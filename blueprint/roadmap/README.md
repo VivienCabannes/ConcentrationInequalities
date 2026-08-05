@@ -19,9 +19,16 @@ result. Such declarations are indexed as dependencies, not copied under new
 names. New Lean modules are reserved for missing mathematical statements or
 small assemblies that are plausible upstream contributions.
 
-The [mapped milestone index](milestones/README.md) preserves the coarse family
-clusters and their candidate members. The theorem-sized Markdown pages beside
-this roadmap form the machine-checked dependency DAG.
+The theorem-sized Markdown pages are published as two blueprint chapters:
+
+- [Probability and Chernoff foundations](foundations/README.md) records the
+  reused definitions, factorization results, and generic Chernoff bounds.
+- [Scalar concentration inequalities](scalar/README.md) records the concrete
+  variance, sub-Gaussian, Hoeffding, Bernoulli, and binomial results.
+
+The [mapped milestone index](milestones/README.md) preserves the broader coarse
+family clusters and their candidate members. It remains planning context rather
+than part of the machine-checked theorem DAG.
 
 ## Current Completed Targets
 

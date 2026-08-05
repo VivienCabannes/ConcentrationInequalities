@@ -1,4 +1,6 @@
 site_name: Concentration inequalities formalization
+site_url: https://viviencabannes.github.io/ConcentrationInequalities/
+repo_url: https://github.com/VivienCabannes/ConcentrationInequalities
 
 # `autoform render` writes this directory from blueprint/. The vault remains
 # the source of truth and the rendered tree is always regenerated.
@@ -6,8 +8,19 @@ docs_dir: site-src
 site_dir: site
 use_directory_urls: false
 
+# Autoform derives the textbook chapters and the aggregate progress/graph views.
+nav:
+  - Blueprint: README.md
+  - Progress: progress.md
+  - Dependencies: dependencies.md
+
 theme:
   name: mkdocs
+  # Autoform renders the book's reading order at the bottom of book pages.
+  custom_dir: theme
+  nav_style: light
+  color_mode: auto
+  user_color_mode_toggle: true
 
 markdown_extensions:
   - attr_list
@@ -22,6 +35,7 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_div_format
 
 extra_css:
+  - https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;700&family=Open+Sans:wght@400;600&family=Source+Code+Pro:wght@400;600&display=swap
   - stylesheets/blueprint.css
 
 extra_javascript:
