@@ -51,6 +51,12 @@ Completed scalar targets:
     upper multiplicative binomial tails, including `HasLaw` adapters.
 20. `scalar.binomial_chernoff_multiplicative_lower` - `klFun`-rate and quadratic
     lower multiplicative binomial tails on the full closed deviation interval.
+21. `scalar.binomial_chernoff_additive_upper` - upper centered binomial tails
+    for every nonnegative additive deviation.
+22. `scalar.binomial_chernoff_additive_lower` - lower centered binomial tails,
+    including deviations larger than the mean.
+23. `scalar.binomial_chernoff_additive_two_sided` - asymmetric and factor-two
+    absolute-deviation binomial tails.
 
 Each target has a compiling Lean implementation without proof placeholders or
 new axioms. Remaining family headings must be split into theorem-sized target
@@ -91,8 +97,8 @@ wave, are complete.
 - Optimized upper and lower Chernoff interfaces over supplied CGF bounds are
   complete as `scalar.optimized_chernoff_upper` and
   `scalar.optimized_chernoff_lower`.
-- Bernoulli and binomial MGFs and both multiplicative binomial Chernoff bounds
-  are complete. Add the additive, two-sided, and binary-KL forms.
+- Bernoulli and binomial MGFs and the multiplicative, additive, and two-sided
+  binomial Chernoff bounds are complete. Add the binary-KL forms.
 
 ### Wave 1: Light-Tailed Scalar Calculus
 

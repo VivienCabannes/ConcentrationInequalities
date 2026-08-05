@@ -29,8 +29,8 @@ the completion criterion.
 - Finite-family maximum tails for sub-Gaussian variables.
 - Optimized upper- and lower-tail CGF Chernoff bounds, including supplied
   envelopes on restricted tilt domains.
-- Exact Bernoulli/binomial MGFs and upper/lower multiplicative binomial
-  Chernoff bounds, including `klFun`-rate and quadratic forms.
+- Exact Bernoulli/binomial MGFs and upper/lower multiplicative and additive
+  binomial Chernoff bounds, including absolute-deviation forms.
 
 ## Included Canonical Families
 
