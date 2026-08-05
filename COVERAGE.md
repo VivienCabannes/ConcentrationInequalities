@@ -28,7 +28,7 @@ Status values:
 | `DONE` | Empirical-mean Hoeffding | Upper, lower, and two-sided varying/common ranges |
 | `DONE` | Finite-family maximum | Absolute maximum by a union bound |
 | `PLAN` | Hoeffding specializations | Iid and range-normalized corollaries |
-| `PLAN` | Bernoulli Chernoff | Multiplicative, additive, and binary-KL forms |
+| `PLAN` | Bernoulli Chernoff | Upper multiplicative binomial form complete; lower, additive, two-sided, and binary-KL forms planned |
 | `PLAN` | Bennett | Bounded independent sums and empirical means |
 | `PLAN` | Bernstein | Bounded/sub-exponential sums, weighted sums, and empirical means |
 | `PLAN` | Empirical Bernstein | Observable-variance bounded-sample form |

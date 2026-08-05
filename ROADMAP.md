@@ -44,6 +44,11 @@ Completed scalar targets:
     supplied nonnegative tilt domain, with full-half-line forms.
 16. `scalar.optimized_chernoff_lower` - lower-tail CGF optimization over a
     supplied nonpositive tilt domain, with full-half-line forms.
+17. `scalar.bernoulli_mgf` - exact MGF of a two-point Bernoulli measure.
+18. `scalar.binomial_mgf` - exact real-valued binomial MGF and its exponential
+    envelope for every real tilt.
+19. `scalar.binomial_chernoff_multiplicative_upper` - `klFun`-rate and quadratic
+    upper multiplicative binomial tails, including `HasLaw` adapters.
 
 Each target has a compiling Lean implementation without proof placeholders or
 new axioms. Remaining family headings must be split into theorem-sized target
@@ -84,8 +89,9 @@ wave, are complete.
 - Optimized upper and lower Chernoff interfaces over supplied CGF bounds are
   complete as `scalar.optimized_chernoff_upper` and
   `scalar.optimized_chernoff_lower`.
-- Add Bernoulli/binomial multiplicative and KL-form Chernoff bounds and their
-  additive corollaries.
+- Bernoulli and binomial MGFs and the upper multiplicative binomial Chernoff
+  bound are complete. Add the lower multiplicative, additive, two-sided, and
+  binary-KL forms.
 
 ### Wave 1: Light-Tailed Scalar Calculus
 

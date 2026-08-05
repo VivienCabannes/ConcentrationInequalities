@@ -1,3 +1,5 @@
+import Concentration.Scalar.BernoulliBinomialMGF
+import Concentration.Scalar.BinomialMultiplicativeChernoff
 import Concentration.Scalar.BoundedHoeffding
 import Concentration.Scalar.Cantelli
 import Concentration.Scalar.EmpiricalMeanHoeffding
