@@ -1,6 +1,21 @@
 /.lake/
 /build/
+/site/
+/site-src/
+/autoform_axiom_probe.lean
 *.olean
 *.ilean
 *.trace
 .DS_Store
+
+# Local Autoform/Codex state. The committed Markdown blueprint is the source
+# of truth; these files are runtime or legacy generated artifacts.
+/.autoform/
+/.codex/
+/.graph-review-payload.json
+/agents_status.json*
+/dispatch*.log
+/graph.json*
+/review_status.json*
+/task_queue.json*
+/blueprint_export/
