@@ -16,7 +16,7 @@ small assemblies that are plausible upstream contributions.
 
 ## Current Completed Targets
 
-The initial scalar branch is complete:
+Completed scalar targets:
 
 1. `scalar.cantelli` - Cantelli's one-sided variance inequality for every
    strictly positive threshold.
@@ -40,10 +40,14 @@ The initial scalar branch is complete:
 13. `scalar.empirical_mean_hoeffding_two_sided_common_interval` - common-range
     absolute-deviation specialization.
 14. `scalar.finite_family_max` - finite maxima through a union bound.
+15. `scalar.optimized_chernoff_upper` - upper-tail CGF optimization over a
+    supplied nonnegative tilt domain, with full-half-line forms.
+16. `scalar.optimized_chernoff_lower` - lower-tail CGF optimization over a
+    supplied nonpositive tilt domain, with full-half-line forms.
 
 Each target has a compiling Lean implementation without proof placeholders or
-new axioms. The next planning pass must expand the provisional family nodes in
-`graph.json` into theorem-sized nodes before proof dispatch.
+new axioms. Remaining family headings must be split into theorem-sized target
+packets before proof dispatch.
 
 ## Reused Mathlib Foundation
 
@@ -77,8 +81,9 @@ wave, are complete.
 - Cantelli's one-sided variance inequality is complete as `scalar.cantelli`.
 - Index the completed lower-tail and two-sided bounded, weighted, and
   empirical-mean Hoeffding corollaries.
-- Add an optimized Chernoff/Cramer-transform interface over a supplied CGF
-  bound, without undertaking asymptotic large-deviation theory.
+- Optimized upper and lower Chernoff interfaces over supplied CGF bounds are
+  complete as `scalar.optimized_chernoff_upper` and
+  `scalar.optimized_chernoff_lower`.
 - Add Bernoulli/binomial multiplicative and KL-form Chernoff bounds and their
   additive corollaries.
 

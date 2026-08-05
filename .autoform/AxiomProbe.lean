@@ -13,6 +13,12 @@ import Concentration
 #print axioms ProbabilityTheory.measure_le_le_exp_mul_mgf
 #print axioms ProbabilityTheory.measure_ge_le_exp_cgf
 #print axioms ProbabilityTheory.measure_le_le_exp_cgf
+#print axioms ProbabilityTheory.measure_ge_le_iInf_exp_of_cgf_le_on
+#print axioms ProbabilityTheory.measure_le_le_iInf_exp_of_cgf_le_on
+#print axioms ProbabilityTheory.measure_ge_le_iInf_exp_cgf
+#print axioms ProbabilityTheory.measure_ge_le_iInf_exp_of_cgf_le
+#print axioms ProbabilityTheory.measure_le_le_iInf_exp_cgf
+#print axioms ProbabilityTheory.measure_le_le_iInf_exp_of_cgf_neg_le
 #print axioms ProbabilityTheory.measure_sub_integral_ge_le_variance_div_add_sq
 #print axioms ProbabilityTheory.Kernel.HasSubgaussianMGF.measure_ge_le
 #print axioms ProbabilityTheory.Kernel.HasSubgaussianMGF.neg

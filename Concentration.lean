@@ -2,6 +2,7 @@ import Concentration.Scalar.BoundedHoeffding
 import Concentration.Scalar.Cantelli
 import Concentration.Scalar.EmpiricalMeanHoeffding
 import Concentration.Scalar.FiniteFamilyMaximum
+import Concentration.Scalar.OptimizedChernoff
 import Concentration.Scalar.TwoSidedSubgaussian
 import Concentration.Scalar.WeightedHoeffding
 

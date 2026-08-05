@@ -21,7 +21,7 @@ Status values:
 | `DONE` | Cantelli | One-sided variance bound for strictly positive thresholds |
 | `REUSE` | Union and Borel-Cantelli | Finite/countable union and standard limsup forms |
 | `REUSE` | Exponential Chernoff | MGF/CGF upper and lower tails |
-| `PLAN` | Optimized Chernoff | Legendre/Cramer-transform bound for a supplied CGF estimate |
+| `DONE` | Optimized Chernoff | Upper/lower infimum-over-tilts forms for raw CGFs and supplied envelopes |
 | `DONE` | Two-sided sub-Gaussian tail | Kernel and scalar absolute-tail forms |
 | `DONE` | Bounded Hoeffding | Upper, lower, and two-sided independent finite sums |
 | `DONE` | Weighted Hoeffding | Upper, lower, and two-sided signed deterministic weights |

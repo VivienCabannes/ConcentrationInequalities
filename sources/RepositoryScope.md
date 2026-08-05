@@ -2,8 +2,9 @@
 
 This project formalizes a canonical catalog of nonasymptotic concentration
 inequalities as small, Mathlib-oriented contributions. The detailed catalog is
-`COVERAGE.md`; `ROADMAP.md` gives its dependency order; `graph.json` is the
-executable theorem DAG and is expanded only after target-level API audits.
+`COVERAGE.md`; `ROADMAP.md` gives its dependency order. The committed target
+packets, and committed blueprint nodes when present, are expanded only after
+target-level API audits.
 
 ## Meaning of Broad Coverage
 
@@ -26,6 +27,8 @@ the completion criterion.
 - Weighted Hoeffding for arbitrary signed deterministic weights.
 - Empirical-mean Hoeffding with varying and common ranges.
 - Finite-family maximum tails for sub-Gaussian variables.
+- Optimized upper- and lower-tail CGF Chernoff bounds, including supplied
+  envelopes on restricted tilt domains.
 
 ## Included Canonical Families
 
