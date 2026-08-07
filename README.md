@@ -5,6 +5,8 @@ written as small Mathlib-oriented contributions.
 
 **Blueprint:** [Browse the published formalization blueprint](https://viviencabannes.github.io/ConcentrationInequalities/).
 
+Developed with [AutoformBot](https://github.com/facebookresearch/autoform-bot).
+
 The repository is intentionally starting from target specifications rather than
 placeholder declarations. A target Markdown file may precede its Lean module;
 every committed Lean theorem must build without `sorry`, `admit`, or new axioms.
@@ -27,11 +29,11 @@ roadmap, coverage contract, source map, and theorem dependency DAG. Validate
 and render it with the repository-compatible Autoform revision:
 
 ```bash
-uvx --from git+https://github.com/VivienCabannes/autoform-bot.git@2c3150e8d6f001d907b5c597dad531ce66a7aab2 \
+uvx --from git+https://github.com/VivienCabannes/autoform-bot.git@fb8d540dc1dadc6c8d870d5897b2c38b5a2cc603 \
   autoform check blueprint --lean-root .
-uvx --from git+https://github.com/VivienCabannes/autoform-bot.git@2c3150e8d6f001d907b5c597dad531ce66a7aab2 \
+uvx --from git+https://github.com/VivienCabannes/autoform-bot.git@fb8d540dc1dadc6c8d870d5897b2c38b5a2cc603 \
   autoform-visualize blueprint
-uvx --from git+https://github.com/VivienCabannes/autoform-bot.git@2c3150e8d6f001d907b5c597dad531ce66a7aab2 \
+uvx --from git+https://github.com/VivienCabannes/autoform-bot.git@fb8d540dc1dadc6c8d870d5897b2c38b5a2cc603 \
   autoform render blueprint --output site-src --lean-root . --require-declarations
 uvx --from mkdocs==1.6.1 --with pymdown-extensions==10.21.3 \
   mkdocs build --strict
